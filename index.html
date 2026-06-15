@@ -1,0 +1,460 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Dentis USA — Contact Us</title>
+<style>
+  :root {
+    --blue-900: #0b3a66;
+    --blue-700: #1565c0;
+    --blue-500: #2196f3;
+    --blue-100: #e3f2fd;
+    --blue-50:  #f2f8ff;
+    --ink:      #1f2a37;
+    --muted:    #5b6b7c;
+    --line:     #d8e6f5;
+    --ok:       #1d9d6c;
+    --white:    #ffffff;
+    --shadow:   0 10px 30px rgba(13, 71, 161, 0.08);
+  }
+
+  * { box-sizing: border-box; }
+
+  body {
+    margin: 0;
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+    color: var(--ink);
+    background: linear-gradient(180deg, var(--blue-50) 0%, #ffffff 60%);
+    line-height: 1.55;
+  }
+
+  header {
+    background: var(--white);
+    border-bottom: 1px solid var(--line);
+    padding: 18px 24px;
+  }
+  .brand {
+    max-width: 980px;
+    margin: 0 auto;
+    display: flex;
+    align-items: center;
+    gap: 12px;
+  }
+  .logo {
+    width: 40px; height: 40px;
+    border-radius: 10px;
+    background: linear-gradient(135deg, var(--blue-500), var(--blue-700));
+    display: grid; place-items: center;
+    color: #fff; font-size: 22px;
+  }
+  .brand h1 {
+    font-size: 20px;
+    margin: 0;
+    color: var(--blue-900);
+    letter-spacing: 0.2px;
+  }
+  .brand span { color: var(--muted); font-size: 13px; }
+
+  main {
+    max-width: 980px;
+    margin: 0 auto;
+    padding: 40px 24px 64px;
+  }
+
+  .hero { text-align: center; margin-bottom: 32px; }
+  .hero h2 {
+    font-size: 30px;
+    color: var(--blue-900);
+    margin: 0 0 8px;
+  }
+  .hero p { color: var(--muted); margin: 0; font-size: 16px; }
+
+  .grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 24px;
+    align-items: start;
+  }
+  @media (max-width: 800px) { .grid { grid-template-columns: 1fr; } }
+
+  .card {
+    background: var(--white);
+    border: 1px solid var(--line);
+    border-radius: 16px;
+    box-shadow: var(--shadow);
+    padding: 28px;
+  }
+  .card h3 {
+    margin: 0 0 4px;
+    color: var(--blue-900);
+    font-size: 18px;
+  }
+  .card .sub { color: var(--muted); font-size: 13px; margin-bottom: 20px; }
+
+  label {
+    display: block;
+    font-size: 13px;
+    font-weight: 600;
+    color: var(--blue-900);
+    margin: 14px 0 6px;
+  }
+  input, textarea {
+    width: 100%;
+    padding: 11px 13px;
+    border: 1px solid var(--line);
+    border-radius: 10px;
+    font-size: 15px;
+    font-family: inherit;
+    color: var(--ink);
+    background: #fbfdff;
+    transition: border-color .15s, box-shadow .15s;
+  }
+  input:focus, textarea:focus {
+    outline: none;
+    border-color: var(--blue-500);
+    box-shadow: 0 0 0 3px rgba(33,150,243,0.15);
+    background: #fff;
+  }
+  textarea { resize: vertical; min-height: 96px; }
+
+  button {
+    margin-top: 22px;
+    width: 100%;
+    padding: 13px 16px;
+    border: none;
+    border-radius: 10px;
+    background: linear-gradient(135deg, var(--blue-500), var(--blue-700));
+    color: #fff;
+    font-size: 16px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: filter .15s, transform .05s;
+  }
+  button:hover { filter: brightness(1.05); }
+  button:active { transform: translateY(1px); }
+  button:disabled { opacity: .6; cursor: not-allowed; }
+
+  /* Inbox / reply panel */
+  .inbox { min-height: 220px; display: flex; flex-direction: column; }
+  .inbox-empty {
+    flex: 1;
+    display: grid; place-items: center;
+    text-align: center;
+    color: var(--muted);
+    border: 2px dashed var(--line);
+    border-radius: 12px;
+    padding: 30px;
+  }
+  .email {
+    border: 1px solid var(--line);
+    border-radius: 12px;
+    overflow: hidden;
+    animation: fadeIn .4s ease;
+  }
+  @keyframes fadeIn { from { opacity: 0; transform: translateY(8px); } to { opacity: 1; transform: none; } }
+  .email-head {
+    background: var(--blue-50);
+    padding: 14px 16px;
+    border-bottom: 1px solid var(--line);
+    font-size: 13px;
+  }
+  .email-head .from { font-weight: 700; color: var(--blue-900); }
+  .email-head .to { color: var(--muted); }
+  .email-subject { font-weight: 600; margin-top: 4px; color: var(--ink); }
+  .email-body {
+    padding: 18px 16px;
+    font-size: 15px;
+    white-space: pre-wrap;
+    color: var(--ink);
+  }
+
+  .timer {
+    margin-top: 16px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 10px;
+    background: #eafaf2;
+    border: 1px solid #bfe9d4;
+    color: var(--ok);
+    border-radius: 10px;
+    padding: 12px;
+    font-weight: 600;
+    font-size: 15px;
+  }
+  .timer b { font-size: 22px; }
+  .timer.hidden { display: none; }
+
+  .typing { color: var(--muted); font-style: italic; padding: 18px 16px; }
+
+  .error {
+    margin-top: 14px;
+    background: #fdecec;
+    border: 1px solid #f5c2c2;
+    color: #b3261e;
+    border-radius: 10px;
+    padding: 12px 14px;
+    font-size: 14px;
+  }
+
+  /* API key area */
+  details.keybox {
+    margin-top: 22px;
+    background: var(--blue-50);
+    border: 1px solid var(--line);
+    border-radius: 12px;
+    padding: 14px 16px;
+    font-size: 13px;
+  }
+  details.keybox summary {
+    cursor: pointer;
+    font-weight: 600;
+    color: var(--blue-900);
+  }
+  details.keybox .warn { color: var(--muted); margin: 10px 0 6px; }
+  details.keybox input { font-size: 13px; }
+
+  footer {
+    text-align: center;
+    color: var(--muted);
+    font-size: 13px;
+    padding: 0 24px 40px;
+  }
+</style>
+</head>
+<body>
+  <header>
+    <div class="brand">
+      <div class="logo">🦷</div>
+      <div>
+        <h1>Dentis USA</h1>
+        <span>Gentle, modern dentistry you can trust</span>
+      </div>
+    </div>
+  </header>
+
+  <main>
+    <div class="hero">
+      <h2>Get in touch with our front desk</h2>
+      <p>Send us a message and our AI assistant replies in seconds — just like a real patient inquiry.</p>
+    </div>
+
+    <div class="grid">
+      <!-- Contact form -->
+      <section class="card">
+        <h3>Contact Us</h3>
+        <div class="sub">We typically reply within one business day.</div>
+
+        <form id="contactForm" autocomplete="on">
+          <label for="name">Full Name</label>
+          <input id="name" name="name" type="text" placeholder="Jane Doe" required />
+
+          <label for="email">Email</label>
+          <input id="email" name="email" type="email" placeholder="jane@example.com" required />
+
+          <label for="phone">Phone</label>
+          <input id="phone" name="phone" type="tel" placeholder="(555) 123-4567" required />
+
+          <label for="message">Message</label>
+          <textarea id="message" name="message" placeholder="I'd like to book a cleaning appointment." required></textarea>
+
+          <button id="submitBtn" type="submit">Send Message</button>
+        </form>
+
+        <details class="keybox">
+          <summary>⚙️ AI settings (optional — Anthropic API key)</summary>
+          <p class="warn">
+            <strong>No key needed for the demo</strong> — leave this blank and you'll get an instant sample reply.
+            Add a key only if you want replies generated live by the real Claude API.<br /><br />
+            For this demo the reply is generated in your browser using the Claude API.
+            Your key is stored only in this browser (localStorage) and sent directly to Anthropic.
+            <strong>Do not ship a public site with a real key embedded</strong> — anyone could read it.
+            For production, proxy the call through a backend.
+          </p>
+          <label for="apiKey">API Key (sk-ant-...)</label>
+          <input id="apiKey" type="password" placeholder="sk-ant-..." />
+        </details>
+      </section>
+
+      <!-- Simulated inbox -->
+      <section class="card inbox">
+        <h3>📥 Patient Inbox <span style="font-weight:400;color:var(--muted);font-size:13px;">(simulated)</span></h3>
+        <div class="sub">This is what the patient instantly receives by email.</div>
+
+        <div id="replyArea" style="flex:1; display:flex; flex-direction:column;">
+          <div class="inbox-empty" id="emptyState">
+            Submit the form to see the AI-generated reply appear here.
+          </div>
+        </div>
+
+        <div class="timer hidden" id="timer">
+          ⚡ AI replied in <b id="timerValue">0.0</b> seconds
+        </div>
+      </section>
+    </div>
+  </main>
+
+  <footer>
+    Demo built for prospects · Dentis USA is a fictional clinic · Powered by Claude (claude-sonnet-4-6)
+  </footer>
+
+<script>
+  const MODEL = "claude-sonnet-4-6";
+  const SYSTEM_PROMPT = "You are a friendly front desk assistant for Dentis USA, a private dental clinic. When a patient submits an inquiry, reply warmly and professionally. Confirm you received their message, answer any basic questions, and encourage them to confirm their appointment. Keep the reply under 100 words. Sign off as 'Sarah, Front Desk Team - Dentis USA'";
+
+  const form = document.getElementById("contactForm");
+  const submitBtn = document.getElementById("submitBtn");
+  const replyArea = document.getElementById("replyArea");
+  const emptyState = document.getElementById("emptyState");
+  const timerEl = document.getElementById("timer");
+  const timerValue = document.getElementById("timerValue");
+  const apiKeyInput = document.getElementById("apiKey");
+
+  // Persist API key locally for convenience during the demo.
+  // (Wrapped in try/catch — some browsers block localStorage on file:// pages,
+  // which would otherwise throw here and stop this whole script from loading.)
+  try {
+    apiKeyInput.value = localStorage.getItem("anthropic_api_key") || "";
+  } catch (_) {}
+  apiKeyInput.addEventListener("change", () => {
+    try {
+      localStorage.setItem("anthropic_api_key", apiKeyInput.value.trim());
+    } catch (_) {}
+  });
+
+  function showError(msg) {
+    replyArea.innerHTML = '<div class="error">' + msg + "</div>";
+    timerEl.classList.add("hidden");
+  }
+
+  function showTyping() {
+    replyArea.innerHTML = '<div class="email"><div class="typing">Sarah is typing a reply…</div></div>';
+  }
+
+  function renderEmail(patientName, patientEmail, body) {
+    replyArea.innerHTML =
+      '<div class="email">' +
+        '<div class="email-head">' +
+          '<div class="from">From: Dentis USA Front Desk &lt;frontdesk@dentisusa.com&gt;</div>' +
+          '<div class="to">To: ' + escapeHtml(patientName) + ' &lt;' + escapeHtml(patientEmail) + '&gt;</div>' +
+          '<div class="email-subject">Re: Your inquiry to Dentis USA</div>' +
+        '</div>' +
+        '<div class="email-body">' + escapeHtml(body) + '</div>' +
+      '</div>';
+  }
+
+  function escapeHtml(s) {
+    return String(s)
+      .replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;")
+      .replace(/"/g, "&quot;").replace(/'/g, "&#39;");
+  }
+
+  // Demo mode: build a warm, professional reply locally — no API key needed.
+  function generateDemoReply({ name, message }) {
+    const firstName = (name || "there").split(/\s+/)[0];
+    const msg = (message || "").toLowerCase();
+
+    let topicLine;
+    if (/clean|hygien|check ?up|check-up|exam/.test(msg)) {
+      topicLine = "We'd be delighted to get you in for a cleaning and check-up.";
+    } else if (/whiten|whitening/.test(msg)) {
+      topicLine = "We'd love to tell you about our teeth-whitening options.";
+    } else if (/pain|ache|emergency|broken|chipped|hurt/.test(msg)) {
+      topicLine = "I'm sorry you're uncomfortable — we'll prioritize getting you seen quickly.";
+    } else if (/implant|crown|filling|root canal|braces|invisalign/.test(msg)) {
+      topicLine = "We'd be happy to discuss treatment options and answer your questions.";
+    } else {
+      topicLine = "We'd be happy to help with your request.";
+    }
+
+    return (
+      "Hi " + firstName + ",\n\n" +
+      "Thank you for reaching out to Dentis USA — we've received your message. " +
+      topicLine + " Our team will follow up shortly to find a time that works for you. " +
+      "To confirm your appointment, simply reply to this email or give us a call, and we'll take care of the rest.\n\n" +
+      "We look forward to seeing your smile!\n\n" +
+      "Warm regards,\n" +
+      "Sarah, Front Desk Team - Dentis USA"
+    );
+  }
+
+  async function generateReply({ name, email, phone, message, apiKey }) {
+    const userContent =
+      "New patient inquiry submitted through the website contact form:\n\n" +
+      "Full Name: " + name + "\n" +
+      "Email: " + email + "\n" +
+      "Phone: " + phone + "\n" +
+      "Message: " + message + "\n\n" +
+      "Write the email reply the patient will receive.";
+
+    const res = await fetch("https://api.anthropic.com/v1/messages", {
+      method: "POST",
+      headers: {
+        "content-type": "application/json",
+        "x-api-key": apiKey,
+        "anthropic-version": "2023-06-01",
+        // Required to call the Anthropic API directly from a browser.
+        "anthropic-dangerous-direct-browser-access": "true"
+      },
+      body: JSON.stringify({
+        model: MODEL,
+        max_tokens: 400,
+        system: SYSTEM_PROMPT,
+        messages: [{ role: "user", content: userContent }]
+      })
+    });
+
+    if (!res.ok) {
+      let detail = "";
+      try { detail = (await res.json())?.error?.message || ""; } catch (_) {}
+      throw new Error("API error " + res.status + (detail ? ": " + detail : ""));
+    }
+
+    const data = await res.json();
+    const textBlock = (data.content || []).find(b => b.type === "text");
+    return textBlock ? textBlock.text.trim() : "(No reply generated.)";
+  }
+
+  form.addEventListener("submit", async (e) => {
+    e.preventDefault();
+
+    const name = document.getElementById("name").value.trim();
+    const email = document.getElementById("email").value.trim();
+    const phone = document.getElementById("phone").value.trim();
+    const message = document.getElementById("message").value.trim();
+    const apiKey = apiKeyInput.value.trim();
+
+    if (emptyState) emptyState.remove();
+    submitBtn.disabled = true;
+    submitBtn.textContent = "Sending…";
+    timerEl.classList.add("hidden");
+    showTyping();
+
+    const start = performance.now();
+    try {
+      let reply;
+      // Only use the live API when the key looks like a real Anthropic key.
+      // Anything else (blank or leftover text) falls back to demo mode.
+      if (apiKey.startsWith("sk-ant-")) {
+        reply = await generateReply({ name, email, phone, message, apiKey });
+      } else {
+        // Demo mode — instant local reply, no key required.
+        await new Promise(r => setTimeout(r, 900)); // brief pause so "Sarah is typing…" shows
+        reply = generateDemoReply({ name, message });
+      }
+      const seconds = (performance.now() - start) / 1000;
+
+      renderEmail(name, email, reply);
+      timerValue.textContent = seconds.toFixed(1);
+      timerEl.classList.remove("hidden");
+    } catch (err) {
+      showError(err.message || "Something went wrong generating the reply.");
+    } finally {
+      submitBtn.disabled = false;
+      submitBtn.textContent = "Send Message";
+    }
+  });
+</script>
+</body>
+</html>
